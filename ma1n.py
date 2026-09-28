@@ -9,6 +9,7 @@ class TrackItem(Button):
         self.text = data.get('text', '')
         return super().refresh_view_attrs(self, rv, index, data)
 
+#коммит проверка на гитигнор венва
 
 class TrackList(RecycleView):
     def __init__(self, **kwargs):
@@ -22,7 +23,7 @@ class TrackList(RecycleView):
         layout.bind(minimum_height=layout.setter('height'))
         self.add_widget(layout)
         self.viewclass=TrackItem
-        self.data=[{'text':f'Track№'} for i in range(1,1000)]
+        self.data=[{'text':f'Track№'} for i in range(1,1001)]
 
 
 class PlayerApp(App):
