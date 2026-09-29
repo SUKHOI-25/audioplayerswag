@@ -1,15 +1,16 @@
 from kivy.app import App
-from kivy.uix.recycleview import RecycleView
-from kivy.uix.recycleboxlayout import RecycleBoxLayout
 from kivy.uix.button import Button
 from kivy.metrics import dp
+
+from kivy.uix.recycleview import RecycleView
+from kivy.uix.recycleboxlayout import RecycleBoxLayout
+
 
 class TrackItem(Button):
     def refresh_view_attrs(self, rv, index, data):
         self.text = data.get('text', '')
         return super().refresh_view_attrs(self, rv, index, data)
 
-#коммит проверка на гитигнор венва
 
 class TrackList(RecycleView):
     def __init__(self, **kwargs):
