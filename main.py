@@ -10,7 +10,7 @@ from kivy.uix.recycleboxlayout import RecycleBoxLayout
 from kivy.uix.screenmanager import ScreenManager, Screen
 
 
-class TrackButton(RecycleDataViewBehavior, Button):
+class TrackButton(Button):
     def refresh_view_attrs(self, rv, index, data):
         print('refresh called:', index, data)
         self.text = data.get('text', '')
@@ -33,20 +33,12 @@ class TrackList(RecycleView): #это лайаут списка треков д�
             height=1000 * dp(40), 
         )
 
-        #grid.bind(minimum_height=grid.setter('height'))
+        grid.bind(minimum_height=grid.setter('height'))
 
         self.add_widget(grid) 
         self.layout_manager = grid
-
+        self.viewclass=TrackButton
         self.data = [{'text':f'Audio track №{i}'} for i in range(1000)]
-
-        print('data:', len(self.data))
-        print('grid size:', grid.size, 'height:', grid.height)
-        print('RV size:', self.size)
-        print('grid parent:', grid.parent)
-        print('grid parent size:', grid.parent.size if grid.parent else None)
-        print('grid minimum_height:', grid.minimum_height)
-        print('grid size_hint_x:', grid.size_hint_x, 'size_hint_y:', grid.size_hint_y)
 
 
 class FirstScreenList(Screen):

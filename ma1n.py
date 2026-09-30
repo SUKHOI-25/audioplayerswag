@@ -4,6 +4,7 @@ from kivy.metrics import dp
 
 from kivy.uix.recycleview import RecycleView
 from kivy.uix.recycleboxlayout import RecycleBoxLayout
+from kivy.uix.screenmanager import ScreenManager, Screen
 
 
 class TrackItem(Button):
@@ -26,10 +27,21 @@ class TrackList(RecycleView):
         self.viewclass=TrackItem
         self.data=[{'text':f'Track№'} for i in range(1,1001)]
 
+class FirstScreenList(Screen):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+        self.track_layout = TrackList() #список переносится на экран первый
+        self.add_widget(self.track_layout)
+
 
 class PlayerApp(App):
     def build(self):
-        return TrackList()
+        screenM=ScreenManager() #создание общей коробки для экранов
+        screenFirst = FirstScreenList(name='layout_first')
+        screenM.add_widget(screenFirst)
+        
+        return screenM
 
 
 if __name__=='__main__':
