@@ -37,7 +37,7 @@ class FirstScreenList(Screen): #первый экран (почему нельз
         self.add_widget(self.track_layout)
 
 
-class PlayerApp(App): # приложение само:)
+class AudioPlayerSWAGApp(App): # приложение само:)
     def build(self):
         screenM=ScreenManager() #создание общей коробки для экранов
         screenFirst = FirstScreenList(name='layout_first')
@@ -47,4 +47,4 @@ class PlayerApp(App): # приложение само:)
 
 
 if __name__=='__main__':
-    PlayerApp().run()
+    AudioPlayerSWAGApp().run()
