@@ -3,14 +3,36 @@ from kivy.uix.button import Button
 from kivy.metrics import dp
 
 from kivy.uix.recycleview import RecycleView
+from kivy.uix.recycleview.views import RecycleDataViewBehavior
 from kivy.uix.recycleboxlayout import RecycleBoxLayout
+from kivy.uix.anchorlayout import AnchorLayout
 from kivy.uix.screenmanager import ScreenManager, Screen
 
 
-class TrackItem(Button): #база для кнопки
-    def refresh_view_attrs(self, rv, index, data):
+class MainPlayerZone(AnchorLayout): # основной экран
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.add_widget(Button(text="Button", size_hint=[.5,.5]))
+
+
+class SecondScreenList(Screen): # экран два что берет значение анхор лайаута
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.add_widget(MainPlayerZone())
+
+
+class TrackItem(RecycleDataViewBehavior, Button): #база для кнопки
+    
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.bind(on_press=self.switch_to_mainzone_screen)
+
+    def refresh_view_attrs(self, rv, index, data): # аргументы треков
+        super().refresh_view_attrs(rv, index, data)
         self.text = data.get('text', '')
-        return super().refresh_view_attrs(self, rv, index, data)
+
+    def switch_to_mainzone_screen(self, instance): # переключатель экрана
+        App.get_running_app().root.current = 'layout_second'
 
 
 class TrackList(RecycleView): #layout recyclebox
@@ -32,7 +54,6 @@ class TrackList(RecycleView): #layout recyclebox
 class FirstScreenList(Screen): #первый экран (почему нельзя объеденить recycleboxlayout и это? из за разных входных?)
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-
         self.track_layout = TrackList() #список переносится на экран первый
         self.add_widget(self.track_layout)
 
@@ -41,7 +62,9 @@ class AudioPlayerSWAGApp(App): # приложение само:)
     def build(self):
         screenM=ScreenManager() #создание общей коробки для экранов
         screenFirst = FirstScreenList(name='layout_first')
+        screenSecond = SecondScreenList(name='layout_second')
         screenM.add_widget(screenFirst)
+        screenM.add_widget(screenSecond)
         
         return screenM
 
