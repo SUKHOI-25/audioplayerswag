@@ -1,5 +1,6 @@
 from kivy.app import App
 from kivy.uix.button import Button
+from kivy.uix.image import Image
 from kivy.metrics import dp
 
 from kivy.uix.recycleview import RecycleView
@@ -11,8 +12,16 @@ from kivy.uix.screenmanager import ScreenManager, Screen
 
 class MainPlayerZone(AnchorLayout): # основной экран
     def __init__(self, **kwargs):
+        kwargs.setdefault('anchor_x', 'center')
+        kwargs.setdefault('anchor_y', 'top') # позиции
         super().__init__(**kwargs)
-        self.add_widget(Button(text="Button", size_hint=[.5,.5]))
+
+        self.add_widget(Image( # первая часть экрана
+            source='assets/def_images/dark_gray.png',
+            size_hint=(1, 0.15), # 10% высоты родителя
+            allow_stretch=True, # вписывает с сохранением пропорций, по бокам/сверху пусто
+            keep_ratio=False,
+        ))
 
 
 class SecondScreenList(Screen): # экран два что берет значение анхор лайаута
