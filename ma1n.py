@@ -7,10 +7,12 @@ from kivy.uix.recycleview import RecycleView
 from kivy.uix.recycleview.views import RecycleDataViewBehavior
 from kivy.uix.recycleboxlayout import RecycleBoxLayout
 from kivy.uix.anchorlayout import AnchorLayout
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
 from kivy.uix.screenmanager import ScreenManager, Screen
 
 
-class MainPlayerZone(AnchorLayout): # основной экран
+class TopThingMainPlayerZone(AnchorLayout): # вергняя хуйня
     def __init__(self, **kwargs):
         kwargs.setdefault('anchor_x', 'center')
         kwargs.setdefault('anchor_y', 'top') # позиции
@@ -18,16 +20,42 @@ class MainPlayerZone(AnchorLayout): # основной экран
 
         self.add_widget(Image( # первая часть экрана
             source='assets/def_images/dark_gray.png',
-            size_hint=(1, 0.15), # 10% высоты родителя
-            allow_stretch=True, # вписывает с сохранением пропорций, по бокам/сверху пусто
-            keep_ratio=False,
+            size_hint=(1, 0.50),
+            fit_mode='fill',
         ))
 
+class MainPlayerZone(BoxLayout):
+    def __init__(self, **kwargs):
+        kwargs.setdefault('orientation', 'vertical')
+        kwargs.setdefault('padding', dp(16))
+        kwargs.setdefault('spacing', dp(8))
+        super().__init__(**kwargs)
 
-class SecondScreenList(Screen): # экран два что берет значение анхор лайаута
+        self.title = Label(text="Nothing is playing...", font_size=dp(16))
+        self.author = Label(text='Nobody is author', font_size=dp(16))
+        self.add_widget(self.title)
+        self.add_widget(self.author)
+
+    def show_track(self, name):
+        self.title.text = f'{name} is playing rn'
+
+
+class SecondScreenList(Screen): # экран два (основной) что берет значение анхор лайаута
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.add_widget(MainPlayerZone())
+
+        root = BoxLayout(orientation='vertical') # для расстановки объектов нормальной промежуточный лайаут
+        self.top_zone = TopThingMainPlayerZone(size_hint_y=0.3)
+        self.player = MainPlayerZone()
+        
+        root.add_widget(self.top_zone)
+        root.add_widget(self.player) # займет все оставшеся место
+        self.add_widget(root)
+
+    def on_pre_enter(self, *args): # в момент перехода на второй 
+        #экран подтянуть актуальное имя трека и показать его
+        app = App.get_running_app()
+        self.player.show_track(getattr(app, 'current_track', '-'))
 
 
 class TrackItem(RecycleDataViewBehavior, Button): #база для кнопки
@@ -41,7 +69,9 @@ class TrackItem(RecycleDataViewBehavior, Button): #база для кнопки
         self.text = data.get('text', '')
 
     def switch_to_mainzone_screen(self, instance): # переключатель экрана
-        App.get_running_app().root.current = 'layout_second'
+        app = App.get_running_app() # .root.current = 'layout_second'
+        app.current_track = self.text
+        app.root.current = 'layout_second' # root это атрибут приложения возвращет билд
 
 
 class TrackList(RecycleView): #layout recyclebox
