@@ -10,6 +10,7 @@ from kivy.uix.anchorlayout import AnchorLayout
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
 from kivy.uix.screenmanager import ScreenManager, Screen
+from kivy.uix.widget import Widget
 
 
 class TopThingMainPlayerZone(AnchorLayout): # вергняя хуйня
@@ -20,19 +21,19 @@ class TopThingMainPlayerZone(AnchorLayout): # вергняя хуйня
 
         self.add_widget(Image( # первая часть экрана
             source='assets/def_images/dark_gray.png',
-            size_hint=(1, 0.50),
+            size_hint=(1, 1),
             fit_mode='fill',
         ))
 
 class BasicInfo(BoxLayout):
     def __init__(self, **kwargs):
-        kwargs.setdefault('orientation', 'horizontal') # idk abt grammar of hrznt
+        kwargs.setdefault('orientation', 'horizontal')
         kwargs.setdefault('padding', dp(10))
         kwargs.setdefault('spacing', dp(10))
         super().__init__(**kwargs)
         
         self.add_widget(Image(
-            source='assets/def_images/gray.png', # idk abt thhis one 
+            source='assets/def_images/gray.png', 
             size_hint=(0.5,1),
             fit_mode='fill',
         ))
@@ -54,13 +55,20 @@ class SecondScreenList(Screen): # экран два (основной) что б
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-        root = BoxLayout(orientation='vertical') # для расстановки объектов нормальной промежуточный лайаут
-        self.top_zone = TopThingMainPlayerZone(size_hint_y=0.3)
+        root = BoxLayout(
+            orientation='vertical',
+            padding=[dp(5), dp(5), dp(5), dp(5)], # left, top, right, bottom
+            spacing=dp(15),
+            ) # для расстановки объектов нормальной промежуточный лайаут
         
-        self.basiciformation = BasicInfo()
+        # screen percentages
+        self.top_zone = TopThingMainPlayerZone(size_hint_y=0.15)
+        self.basiciformation = BasicInfo(size_hint_y=0.4)
+        self.controls_spacer=Widget(size_hint_y=0.45)
 
         root.add_widget(self.top_zone)
-        root.add_widget(self.basiciformation) # idk abt that thing
+        root.add_widget(self.basiciformation)
+        root.add_widget(self.controls_spacer)
         
         self.add_widget(root)
 
@@ -81,7 +89,7 @@ class TrackItem(RecycleDataViewBehavior, Button): #база для кнопки
         self.text = data.get('text', '')
 
     def switch_to_mainzone_screen(self, instance): # переключатель экрана
-        app = App.get_running_app() # .root.current = 'layout_second'
+        app = App.get_running_app()
         app.current_track = self.text
         app.root.current = 'layout_second' # root это атрибут приложения возвращет билд
 
@@ -115,7 +123,6 @@ class AudioPlayerSWAGApp(App): # приложение само:)
         screenM.add_widget(screenSecond)
         
         return screenM
-
 
 if __name__=='__main__':
     AudioPlayerSWAGApp().run()
