@@ -24,23 +24,6 @@ class TopThingMainPlayerZone(AnchorLayout): # вергняя хуйня
             fit_mode='fill',
         ))
 
-
-# class MainPlayerZone(BoxLayout):
-#     def __init__(self, **kwargs):
-#         kwargs.setdefault('orientation', 'vertical')
-#         kwargs.setdefault('padding', dp(16))
-#         kwargs.setdefault('spacing', dp(8))
-#         super().__init__(**kwargs)
-#
-#         self.title = Label(text="Nothing is playing...", font_size=dp(16))
-#         self.author = Label(text='Nobody is author', font_size=dp(16))
-#         self.add_widget(self.title)
-#         self.add_widget(self.author)
-#
-#     def show_track(self, name):
-#         self.title.text = f'{name} is playing rn'
-
-
 class BasicInfo(BoxLayout):
     def __init__(self, **kwargs):
         kwargs.setdefault('orientation', 'horizontal') # idk abt grammar of hrznt
@@ -74,14 +57,10 @@ class SecondScreenList(Screen): # экран два (основной) что б
         root = BoxLayout(orientation='vertical') # для расстановки объектов нормальной промежуточный лайаут
         self.top_zone = TopThingMainPlayerZone(size_hint_y=0.3)
         
-        # self.player = MainPlayerZone()
-        
         self.basiciformation = BasicInfo()
 
         root.add_widget(self.top_zone)
         root.add_widget(self.basiciformation) # idk abt that thing
-        
-        # root.add_widget(self.player) # zaimet vse ost mesto
         
         self.add_widget(root)
 
